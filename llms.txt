@@ -1,0 +1,19 @@
+# TambAI
+
+> TambAI (TambAI — AI Hangout) publishes practical AI workflow and automation guides in English.
+
+## Guides
+- [AI Voiceover Workflow for Shorts](https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html): script, generate, normalize, and caption an AI voiceover for vertical short videos, with a comparison of voice options.
+- [Automate a Faceless Content Pipeline](https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html): render 1080x1920 videos with ffmpeg and publish through official YouTube, Meta, and Discord APIs.
+
+## Tools
+- [AI Workflow Tools](https://tambaiai.github.io/tools/): ElevenLabs, Writesonic, Synthesia, FFmpeg, and GitHub Pages, with practical use cases.
+
+## Channels
+- [YouTube](https://www.youtube.com/@tambaiai)
+- [Instagram](https://www.instagram.com/tambaiai/)
+- [Facebook](https://www.facebook.com/1196341653552042)
+- [Discord](https://discord.gg/x5hDvaWuCm)
+
+## Policies
+- [Privacy Policy](https://tambaiai.github.io/privacy.html)
