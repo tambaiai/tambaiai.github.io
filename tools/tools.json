@@ -2,8 +2,8 @@
   {
     "id": "elevenlabs",
     "name": "ElevenLabs",
-    "url": "https://elevenlabs.io/",
-    "affiliate": false,
+    "url": "https://try.elevenlabs.io/cq18fp26d1en",
+    "affiliate": true,
     "use": "AI text-to-speech and voice generation for narration.",
     "good_for": "Natural-sounding voiceovers when you want more voice choices and control than free offline TTS.",
     "note": "Paid plans apply beyond any free allowance; check current pricing and usage rights on the vendor site."
