@@ -118,5 +118,25 @@ footer.site a{color:var(--muted);margin-right:14px}
 <a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://www.instagram.com/tambaiai/" rel="noopener">Instagram</a><a href="https://www.facebook.com/1196341653552042" rel="noopener">Facebook</a><a href="https://discord.gg/x5hDvaWuCm" rel="noopener">Discord</a><a href="/privacy.html">Privacy Policy</a>
 <p>TambAI publishes practical AI workflow and automation guides in English. Contact: tambaihangout@gmail.com</p>
 </div></footer>
+<script>
+/* TambAI source attribution: zero cookies, no storage, no network requests.
+   If this page was opened as /tools/?src=<tag>, forward the tag as ?sub_id=<tag>
+   on the ElevenLabs affiliate link. The static href stays the exact affiliate URL. */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var src = (q.get("src") || q.get("utm_source") || "").toLowerCase();
+    if (!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(src)) return;
+    var links = document.querySelectorAll('a[href^="https://try.elevenlabs.io/"]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].getAttribute("href"), window.location.href);
+      if (u.searchParams.has("sub_id")) continue;
+      u.searchParams.set("sub_id", src);
+      links[i].setAttribute("href", u.toString());
+    }
+    document.documentElement.setAttribute("data-src", src);
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
