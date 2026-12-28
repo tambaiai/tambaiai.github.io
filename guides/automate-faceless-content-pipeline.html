@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Automate a Faceless Content Pipeline — TambAI</title>
-<meta name="description" content="How to automate a faceless short-video pipeline: render 1080x1920 videos with ffmpeg and publish to YouTube, Facebook, and Instagram through official APIs.">
+<title>Automate a Faceless Content Pipeline - TambAI</title>
+<meta name="description" content="Render 1080x1920 Shorts with ffmpeg and publish via YouTube Data API and Meta Graph API.">
 <link rel="canonical" href="https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Automate a Faceless Content Pipeline — TambAI">
-<meta property="og:description" content="How to automate a faceless short-video pipeline: render 1080x1920 videos with ffmpeg and publish to YouTube, Facebook, and Instagram through official APIs.">
+<meta property="og:title" content="Automate a Faceless Content Pipeline - TambAI">
+<meta property="og:description" content="Render 1080x1920 Shorts with ffmpeg and publish via YouTube Data API and Meta Graph API.">
 <meta property="og:url" content="https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html">
 <meta property="og:site_name" content="TambAI">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#090c16">
+<meta name="theme-color" content="#f1e8d7">
+<link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "Automate a Faceless Content Pipeline",
- "description": "Render vertical videos with ffmpeg and publish them through official platform APIs.",
+ "description": "ffmpeg render and official API publishing.",
  "inLanguage": "en",
  "datePublished": "2026-12-27",
- "dateModified": "2026-12-27",
+ "dateModified": "2026-12-28",
  "mainEntityOfPage": "https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html",
  "author": {
   "@type": "Organization",
@@ -45,7 +46,7 @@
    "name": "What is a faceless content pipeline?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "It is a repeatable process that produces videos without showing a presenter on camera, usually from a script, generated visuals, a voiceover, and captions."
+    "text": "A repeatable process from script to MP4 without filming yourself \u2014 voice, frames, captions, and upload."
    }
   },
   {
@@ -53,7 +54,7 @@
    "name": "Can I publish to YouTube, Facebook, and Instagram automatically?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Yes, through official APIs: the YouTube Data API for uploads, and the Meta Graph API for Facebook Page posts and videos and for Instagram Reels. Use official APIs rather than browser automation, which can put accounts at risk."
+    "text": "Yes, through official APIs: YouTube Data API for uploads, Meta Graph API for Facebook and Instagram Reels. Avoid browser automation on accounts you care about."
    }
   },
   {
@@ -61,7 +62,7 @@
    "name": "Why does Instagram need a public video URL?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "The Instagram content publishing API downloads the video from a URL you provide, so the MP4 must be hosted at a public HTTPS address, for example on GitHub Pages."
+    "text": "The Instagram content publishing API downloads the MP4 from HTTPS you provide \u2014 for example a file on GitHub Pages."
    }
   },
   {
@@ -69,115 +70,81 @@
    "name": "What video settings work for Shorts and Reels?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "A vertical 1080x1920 MP4 at 30 fps with H.264 video and AAC audio is widely supported. Keep Shorts within the platform's current length limit for short-form video."
+    "text": "Vertical 1080\u00d71920 MP4, H.264 + AAC, within each platform's current short-form length limit."
    }
   }
  ]
 }
 </script>
-<style>
-:root{--bg:#090c16;--card:#141a2c;--line:#232c45;--text:#f5f7ff;--muted:#9aa4bd;--cyan:#38d6ff;--lime:#aaff5c}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,12,22,.92);backdrop-filter:blur(8px);z-index:5}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;color:var(--text)}.brand span{color:var(--muted);font-weight:500;font-size:15px;margin-left:8px}
-nav a{color:var(--muted);margin-left:16px;font-size:15px}nav a:hover{color:var(--text)}
-main{padding:36px 0 48px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.02em}
-h2{font-size:clamp(22px,4vw,30px);margin:1.8em 0 .5em;letter-spacing:-.01em}
-h3{font-size:20px;margin:1.4em 0 .4em}
-.lead{font-size:19px;color:#cfd6ea}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin-top:0}
-.btn{display:inline-block;background:var(--cyan);color:#05101a;font-weight:700;padding:11px 18px;border-radius:12px;margin:6px 8px 6px 0}
-.btn.alt{background:transparent;color:var(--lime);border:1px solid var(--lime)}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.links a{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;color:var(--text);font-size:15px}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{background:var(--card)}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
-pre{background:#06080f;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
-code{background:#0f1424;padding:2px 6px;border-radius:6px}pre code{background:none;padding:0}
-.note{border-left:3px solid var(--lime);padding:6px 14px;background:var(--card);border-radius:0 10px 10px 0;color:#d7ddef}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
-summary{cursor:pointer;font-weight:600}
-footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
-footer.site a{color:var(--muted);margin-right:14px}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--cyan);text-transform:uppercase}
-</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../">TambAI <span>AI Hangout</span></a>
-<nav><a href="../guides/ai-voiceover-workflow-for-shorts.html">Guides</a><a href="../tools/?src=guide-faceless">Tools</a><a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://discord.gg/x5hDvaWuCm" rel="noopener">Discord</a></nav>
+<a class="brand" href="../">
+<img src="../assets/tambai-logo.jpg" width="40" height="40" alt="">
+<span class="brand-text">TambAI<small>AI Hangout</small></span>
+</a>
+<nav><a href="../guides/ai-voiceover-workflow-for-shorts.html">Guides</a><a href="../tools/?src=guide-faceless">Tools</a><a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://discord.gg/9rvHyJwd" rel="noopener">Discord</a></nav>
 </div></header>
 <main><div class="wrap">
-<span class="tag">Guide</span>
+<p class="eyebrow">Pick this guide after <a href="ai-voiceover-workflow-for-shorts.html">voice_norm.wav</a> exists — it covers frames, encode, hosting, and API uploads.</p>
 <h1>Automate a Faceless Content Pipeline</h1>
-<p class="lead">How to go from a script to published vertical videos on several platforms using ffmpeg for rendering and official platform APIs for publishing.</p>
+<p class="lead">From PNG frames and normalized audio to a verified MP4 on YouTube, Facebook, and Instagram Reels — using vendor APIs, not browser bots.</p>
 
-<h2>Quick answer</h2>
-<p>Keep each video as data (script, scenes, captions), render it with code and ffmpeg into a 1080x1920 MP4, then upload it with official APIs: YouTube Data API for Shorts, Meta Graph API for Facebook and Instagram. Log every published ID so analytics can be pulled later.</p>
-
-<h2>The pipeline at a glance</h2>
+<h2>Pipeline map</h2>
 <ol>
-<li><strong>Plan:</strong> choose one practical topic and write a short script with a hook, three points, and a call to action.</li>
-<li><strong>Voice:</strong> generate narration and capture word timings for captions.</li>
-<li><strong>Render:</strong> draw scenes and captions as frames, then encode with ffmpeg.</li>
-<li><strong>Check:</strong> verify resolution, duration, and audio with ffprobe.</li>
-<li><strong>Publish:</strong> upload through official APIs.</li>
-<li><strong>Measure:</strong> pull views, followers, and engagement from the same APIs.</li>
+<li>Draw 1080×1920 caption-synced frames (Pillow or your layout tool).</li>
+<li>Encode with ffmpeg; confirm streams with ffprobe.</li>
+<li>Copy the MP4 to public HTTPS for Instagram.</li>
+<li>Upload via YouTube Data API v3 and Meta Graph API; announce on Discord.</li>
 </ol>
 
-<h2>Step 1: Render a vertical video with ffmpeg</h2>
-<p>Frames can be drawn with Python and Pillow, then encoded:</p>
-<pre><code>ffmpeg -framerate 30 -i frames/f%05d.png -i voice.mp3 \
+<h2>Step 1: Frames and encode</h2>
+<p>TambAI draws 1080×1920 PNG frames with Pillow (hook, steps, captions from word timings), then encodes:</p>
+<pre><code>ffmpeg -framerate 30 -i frames/f%05d.png -i voice_norm.wav \
   -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k \
   -movflags +faststart short.mp4</code></pre>
-<p>Check the result before uploading:</p>
+<p class="muted">This guide does not bundle TambAI's renderer script — only the ffmpeg contract above.</p>
 <pre><code>ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate:format=duration \
   -of default=nw=1 short.mp4</code></pre>
 
-<h2>Step 2: Publish through official APIs</h2>
+<h2>Step 2: Host media for Instagram</h2>
+<p>Put the MP4 on public HTTPS — <a href="../tools/?src=guide-faceless" data-tool="github-pages">GitHub Pages</a> works for static files from a public repo.</p>
+
+<h2>Step 3: Publish through official APIs</h2>
 <table>
-<tr><th>Platform</th><th>Official API</th><th>How the video is sent</th><th>Notes</th></tr>
-<tr><td>YouTube Shorts</td><td>YouTube Data API v3</td><td>Resumable upload of the local MP4</td><td>Vertical videos within the short-form length limit are treated as Shorts</td></tr>
-<tr><td>Facebook Page</td><td>Meta Graph API (Page videos)</td><td>Upload of the local MP4 with a Page access token</td><td>Requires Page permissions such as pages_manage_posts</td></tr>
-<tr><td>Instagram Reels</td><td>Meta Graph API (content publishing)</td><td>Instagram downloads the MP4 from a public HTTPS URL</td><td>Create a container, wait until processing finishes, then publish</td></tr>
-<tr><td>Discord</td><td>Channel webhook</td><td>Text message with links</td><td>Good for announcements that link to the published video</td></tr>
+<tr><th>Platform</th><th>API</th><th>How video is sent</th></tr>
+<tr><td>YouTube Shorts</td><td>YouTube Data API v3</td><td>Resumable upload of local MP4</td></tr>
+<tr><td>Facebook Page</td><td>Meta Graph API</td><td>Upload MP4 with Page token</td></tr>
+<tr><td>Instagram Reels</td><td>Meta Graph API</td><td>MP4 at public HTTPS URL</td></tr>
+<tr><td>Discord</td><td>Webhook</td><td>Text + links</td></tr>
 </table>
 
-<h2>Step 3: Host media for Instagram</h2>
-<p>Because Instagram fetches the video from a URL, host the MP4 on a public HTTPS location. <a href="../tools/?src=guide-faceless" data-tool="github-pages">GitHub Pages</a> can serve static files for free from a public repository.</p>
-
-<h2>Step 4: Keep credentials safe</h2>
+<h2>Step 4: Credentials and logging</h2>
 <ul>
-<li>Store tokens and webhook URLs outside the code, and never print them in logs.</li>
-<li>Give each app only the permissions it needs.</li>
-<li>Check that the token belongs to the intended channel or Page before publishing.</li>
+<li>Store tokens outside code; never log secrets.</li>
+<li>Scope each app to the minimum permissions.</li>
+<li>Log publish IDs returned by each API call.</li>
 </ul>
 
-<h2>Step 5: Measure with real numbers</h2>
-<p>Pull metrics from official APIs, such as YouTube channel statistics and the YouTube Analytics API, and Page and Instagram account fields in the Meta Graph API. Record timestamped snapshots so growth can be compared over time. Only report numbers the APIs actually return.</p>
+<h2>When ffprobe fails</h2>
+<ul>
+<li><strong>Missing AAC:</strong> add <code>-c:a aac -b:a 192k</code> when muxing WAV audio into MP4.</li>
+<li><strong>Wrong size:</strong> re-export frames at 1080×1920 before encode.</li>
+<li><strong>Instagram 4xx:</strong> open the MP4 URL in a private window; it must download without auth.</li>
+</ul>
 
 <h2>FAQ</h2>
-<details><summary>What is a faceless content pipeline?</summary><p>It is a repeatable process that produces videos without showing a presenter on camera, usually from a script, generated visuals, a voiceover, and captions.</p></details>
-<details><summary>Can I publish to YouTube, Facebook, and Instagram automatically?</summary><p>Yes, through official APIs: the YouTube Data API for uploads, and the Meta Graph API for Facebook Page posts and videos and for Instagram Reels. Use official APIs rather than browser automation, which can put accounts at risk.</p></details>
-<details><summary>Why does Instagram need a public video URL?</summary><p>The Instagram content publishing API downloads the video from a URL you provide, so the MP4 must be hosted at a public HTTPS address, for example on GitHub Pages.</p></details>
-<details><summary>What video settings work for Shorts and Reels?</summary><p>A vertical 1080x1920 MP4 at 30 fps with H.264 video and AAC audio is widely supported. Keep Shorts within the platform's current length limit for short-form video.</p></details>
+<details><summary>What is a faceless content pipeline?</summary><p>A repeatable process from script to MP4 without filming yourself — voice, frames, captions, and upload.</p></details>
+<details><summary>Can I publish to YouTube, Facebook, and Instagram automatically?</summary><p>Yes, through official APIs: YouTube Data API for uploads, Meta Graph API for Facebook and Instagram Reels. Avoid browser automation on accounts you care about.</p></details>
+<details><summary>Why does Instagram need a public video URL?</summary><p>The Instagram content publishing API downloads the MP4 from HTTPS you provide — for example a file on GitHub Pages.</p></details>
+<details><summary>What video settings work for Shorts and Reels?</summary><p>Vertical 1080×1920 MP4, H.264 + AAC, within each platform's current short-form length limit.</p></details>
 
-<p><a class="btn" href="ai-voiceover-workflow-for-shorts.html">Related: AI voiceover workflow</a><a class="btn alt" href="https://www.youtube.com/@tambaiai" rel="noopener">Watch on YouTube</a></p>
+<p><a class="btn" href="ai-voiceover-workflow-for-shorts.html">Related: voiceover workflow</a><a class="btn alt" href="https://www.youtube.com/@tambaiai" rel="noopener">Watch on YouTube</a></p>
 </div></main>
 <footer class="site"><div class="wrap">
-<a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://www.instagram.com/tambaiai/" rel="noopener">Instagram</a><a href="https://www.facebook.com/1196341653552042" rel="noopener">Facebook</a><a href="https://discord.gg/x5hDvaWuCm" rel="noopener">Discord</a><a href="/privacy.html">Privacy Policy</a>
-<p>TambAI publishes practical AI workflow and automation guides in English. Contact: tambaihangout@gmail.com</p>
+<a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://www.instagram.com/tambaiai/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590721587997" rel="noopener">Facebook</a><a href="https://discord.gg/9rvHyJwd" rel="noopener">Discord</a><a href="https://tambaiai.github.io/privacy.html">Privacy Policy</a>
+<p>TambAI - AI Hangout publishes faceless Shorts and matching HTML guides in English. Contact: tambaihangout@gmail.com</p>
 </div></footer>
+
 </body>
 </html>

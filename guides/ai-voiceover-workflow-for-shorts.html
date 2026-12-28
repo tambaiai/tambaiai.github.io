@@ -3,25 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Voiceover Workflow for Shorts — TambAI</title>
-<meta name="description" content="Step-by-step AI voiceover workflow for vertical Shorts: script for the ear, generate the voice, normalize audio with ffmpeg, and sync captions. Includes a voice option comparison.">
+<title>AI Voiceover Workflow for Shorts - TambAI</title>
+<meta name="description" content="Turn a short script into normalized AI voice and captions for 1080x1920 Shorts. edge-tts and ffmpeg commands included.">
 <link rel="canonical" href="https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="AI Voiceover Workflow for Shorts — TambAI">
-<meta property="og:description" content="Step-by-step AI voiceover workflow for vertical Shorts: script for the ear, generate the voice, normalize audio with ffmpeg, and sync captions. Includes a voice option comparison.">
+<meta property="og:title" content="AI Voiceover Workflow for Shorts - TambAI">
+<meta property="og:description" content="Turn a short script into normalized AI voice and captions for 1080x1920 Shorts. edge-tts and ffmpeg commands included.">
 <meta property="og:url" content="https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html">
 <meta property="og:site_name" content="TambAI">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#090c16">
+<meta name="theme-color" content="#f1e8d7">
+<link rel="stylesheet" href="../assets/site.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@type": "Article",
  "headline": "AI Voiceover Workflow for Shorts",
- "description": "Step-by-step AI voiceover workflow for vertical short videos.",
+ "description": "AI voiceover workflow for vertical short videos.",
  "inLanguage": "en",
  "datePublished": "2026-12-27",
- "dateModified": "2026-12-27",
+ "dateModified": "2026-12-28",
  "mainEntityOfPage": "https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html",
  "author": {
   "@type": "Organization",
@@ -75,56 +76,29 @@
  ]
 }
 </script>
-<style>
-:root{--bg:#090c16;--card:#141a2c;--line:#232c45;--text:#f5f7ff;--muted:#9aa4bd;--cyan:#38d6ff;--lime:#aaff5c}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:860px;margin:0 auto;padding:0 20px}
-header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(9,12,22,.92);backdrop-filter:blur(8px);z-index:5}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:20px;color:var(--text)}.brand span{color:var(--muted);font-weight:500;font-size:15px;margin-left:8px}
-nav a{color:var(--muted);margin-left:16px;font-size:15px}nav a:hover{color:var(--text)}
-main{padding:36px 0 48px}
-h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:.2em 0 .4em;letter-spacing:-.02em}
-h2{font-size:clamp(22px,4vw,30px);margin:1.8em 0 .5em;letter-spacing:-.01em}
-h3{font-size:20px;margin:1.4em 0 .4em}
-.lead{font-size:19px;color:#cfd6ea}
-.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:20px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
-.card h3{margin-top:0}
-.btn{display:inline-block;background:var(--cyan);color:#05101a;font-weight:700;padding:11px 18px;border-radius:12px;margin:6px 8px 6px 0}
-.btn.alt{background:transparent;color:var(--lime);border:1px solid var(--lime)}
-.btn:hover{text-decoration:none;filter:brightness(1.08)}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
-.links a{border:1px solid var(--line);background:var(--card);padding:8px 14px;border-radius:999px;color:var(--text);font-size:15px}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;display:block;overflow-x:auto}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-th{background:var(--card)}
-code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
-pre{background:#06080f;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
-code{background:#0f1424;padding:2px 6px;border-radius:6px}pre code{background:none;padding:0}
-.note{border-left:3px solid var(--lime);padding:6px 14px;background:var(--card);border-radius:0 10px 10px 0;color:#d7ddef}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
-summary{cursor:pointer;font-weight:600}
-footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
-footer.site a{color:var(--muted);margin-right:14px}
-.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--cyan);text-transform:uppercase}
-</style>
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="../">TambAI <span>AI Hangout</span></a>
-<nav><a href="../guides/ai-voiceover-workflow-for-shorts.html">Guides</a><a href="../tools/?src=guide-voiceover">Tools</a><a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://discord.gg/x5hDvaWuCm" rel="noopener">Discord</a></nav>
+<a class="brand" href="../">
+<img src="../assets/tambai-logo.jpg" width="40" height="40" alt="">
+<span class="brand-text">TambAI<small>AI Hangout</small></span>
+</a>
+<nav><a href="../guides/ai-voiceover-workflow-for-shorts.html">Guides</a><a href="../tools/?src=guide-voiceover">Tools</a><a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://discord.gg/9rvHyJwd" rel="noopener">Discord</a></nav>
 </div></header>
 <main><div class="wrap">
-<span class="tag">Guide</span>
 <h1>AI Voiceover Workflow for Shorts</h1>
-<p class="lead">A practical workflow for adding a clear AI voiceover to vertical short videos: write for the ear, generate the voice, clean and normalize the audio, then sync captions.</p>
+<p class="lead">A 75–90 word script becomes normalized narration and caption-ready audio for 1080×1920 video — before you draw any frames.</p>
+<p class="eyebrow">Start here if you have words on the page but no voice file yet.</p>
 
-<h2>Quick answer</h2>
-<p>Write a short script of roughly 75 to 90 words for a 30-second video, generate the narration with a text-to-speech tool, normalize loudness with ffmpeg, and burn in captions timed to the narration. Keep the first sentence as the hook.</p>
+<h2>In 30 seconds</h2>
+<p>Generate speech with edge-tts, normalize loudness with ffmpeg, then burn captions timed to the narration. Keep the first sentence as the hook.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A script written for listening, not reading.</li>
+<li>Python 3 with <code>edge-tts</code> installed, plus ffmpeg on your PATH.</li>
+<li>Optional: an SRT or word-timing file for caption burn-in.</li>
+</ul>
 
 <h2>Step 1: Write a script for the ear</h2>
 <ul>
@@ -135,49 +109,42 @@ footer.site a{color:var(--muted);margin-right:14px}
 </ul>
 
 <h2>Step 2: Generate the voice</h2>
-<p>Pick a voice that matches your audience and keep the same voice across a series so viewers recognize it. A slightly faster rate can help short videos feel energetic, but check that it stays easy to follow.</p>
-<pre><code># Example: generate narration with edge-tts (Python package)
-edge-tts --voice en-US-AndrewNeural --rate=+8% \
+<pre><code>edge-tts --voice en-US-AndrewNeural --rate=+8% \
   --file script.txt --write-media voice.mp3</code></pre>
 
 <h2>Step 3: Clean up and normalize audio</h2>
-<p>Normalize loudness so your videos sound consistent from one upload to the next.</p>
 <pre><code>ffmpeg -i voice.mp3 -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 voice_norm.wav</code></pre>
 
 <h2>Step 4: Sync captions</h2>
-<p>Captions help people who watch without sound. Time captions to the narration, show only a few words at a time, and keep them inside the safe area away from the bottom and right edges where app buttons sit.</p>
 <pre><code>ffmpeg -i video_silent.mp4 -i voice_norm.wav -vf "subtitles=captions.srt" \
   -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest final.mp4</code></pre>
 
 <h2>Voice option comparison</h2>
 <table>
-<tr><th>Option</th><th>Type</th><th>Cost</th><th>Good for</th><th>Watch out for</th></tr>
-<tr><td>eSpeak NG</td><td>Offline, open source</td><td>Free</td><td>Quick drafts and testing timing</td><td>Robotic sound</td></tr>
-<tr><td>Piper</td><td>Offline, open source neural TTS</td><td>Free</td><td>Local generation without an online service</td><td>Voice quality varies by model</td></tr>
-<tr><td>edge-tts</td><td>Python package using online neural voices</td><td>Free to use</td><td>Natural English narration at no cost</td><td>Depends on an online service; review terms for commercial use</td></tr>
-<tr><td><a href="../../tools/?src=guide-voiceover" data-tool="elevenlabs">ElevenLabs</a></td><td>Online AI voice platform</td><td>Free allowance plus paid plans</td><td>More voice choices and control</td><td>Costs beyond the free allowance</td></tr>
+<tr><th>Option</th><th>Type</th><th>Cost</th><th>Good for</th></tr>
+<tr><td>eSpeak NG</td><td>Offline, open source</td><td>Free</td><td>Draft timing</td></tr>
+<tr><td>Piper</td><td>Offline neural TTS</td><td>Free</td><td>Local generation</td></tr>
+<tr><td>edge-tts</td><td>Python + online voices</td><td>Free to use</td><td>Natural English narration</td></tr>
+<tr><td><a href="../tools/?src=guide-voiceover" data-tool="elevenlabs">ElevenLabs</a> <span class="muted">(affiliate link)</span></td><td>Online AI voice</td><td>Free allowance + paid</td><td>More voice choices</td></tr>
 </table>
-<p class="muted">See the <a href="../tools/?src=guide-voiceover">tools hub</a> for more tools used in these workflows.</p>
 
-<h2>Checklist before publishing</h2>
+<h2>Before you publish</h2>
 <ul>
-<li>The hook is in the first two seconds.</li>
-<li>Loudness is consistent with your other videos.</li>
-<li>Captions match the spoken words.</li>
-<li>The video is 1080x1920, vertical, with an audio track.</li>
+<li>Hook in the first two seconds; captions match speech; 1080×1920 with audio.</li>
 </ul>
 
-<h2>FAQ</h2>
+<h2>Questions people ask</h2>
 <details><summary>What is the best format for a Shorts voiceover?</summary><p>Export the final video as an MP4 with AAC audio. A common target for spoken voice is a loudness around -14 LUFS integrated, which you can reach with ffmpeg's loudnorm filter.</p></details>
 <details><summary>Can I make an AI voiceover for free?</summary><p>Yes. Free options include the open-source eSpeak NG and Piper engines, and the edge-tts Python package, which uses Microsoft Edge's online neural voices. Check each tool's license and terms for commercial use before publishing monetized content.</p></details>
 <details><summary>How do I keep captions in sync with the voice?</summary><p>Use word or sentence timestamps. Many TTS tools can output timing data or subtitle files (SRT), which ffmpeg can burn into the video with the subtitles filter.</p></details>
 <details><summary>Should I disclose that a voice is AI-generated?</summary><p>Platforms such as YouTube ask creators to disclose realistic altered or synthetic content in some cases. Check the current policy of each platform you publish to.</p></details>
 
-<p><a class="btn" href="automate-faceless-content-pipeline.html">Next: automate the pipeline</a><a class="btn alt" href="https://discord.gg/x5hDvaWuCm" rel="noopener">Join the Discord</a></p>
+<p><a class="btn" href="automate-faceless-content-pipeline.html">Next: render and publish</a><a class="btn alt" href="https://discord.gg/9rvHyJwd" rel="noopener">Join the Discord</a></p>
 </div></main>
 <footer class="site"><div class="wrap">
-<a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://www.instagram.com/tambaiai/" rel="noopener">Instagram</a><a href="https://www.facebook.com/1196341653552042" rel="noopener">Facebook</a><a href="https://discord.gg/x5hDvaWuCm" rel="noopener">Discord</a><a href="/privacy.html">Privacy Policy</a>
-<p>TambAI publishes practical AI workflow and automation guides in English. Contact: tambaihangout@gmail.com</p>
+<a href="https://www.youtube.com/@tambaiai" rel="noopener">YouTube</a><a href="https://www.instagram.com/tambaiai/" rel="noopener">Instagram</a><a href="https://www.facebook.com/profile.php?id=61590721587997" rel="noopener">Facebook</a><a href="https://discord.gg/9rvHyJwd" rel="noopener">Discord</a><a href="https://tambaiai.github.io/privacy.html">Privacy Policy</a>
+<p>TambAI - AI Hangout publishes faceless Shorts and matching HTML guides in English. Contact: tambaihangout@gmail.com</p>
 </div></footer>
+
 </body>
 </html>

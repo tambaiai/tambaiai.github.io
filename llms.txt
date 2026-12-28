@@ -1,19 +1,19 @@
 # TambAI
 
-> TambAI (TambAI — AI Hangout) publishes practical AI workflow and automation guides in English.
+> TambAI - AI Hangout (@tambaiai) publishes faceless Shorts workflows and matching HTML guides in English.
 
 ## Guides
-- [AI Voiceover Workflow for Shorts](https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html): script, generate, normalize, and caption an AI voiceover for vertical short videos, with a comparison of voice options.
-- [Automate a Faceless Content Pipeline](https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html): render 1080x1920 videos with ffmpeg and publish through official YouTube, Meta, and Discord APIs.
+- [AI Voiceover Workflow for Shorts](https://tambaiai.github.io/guides/ai-voiceover-workflow-for-shorts.html): script to normalized voice and captions for 1080x1920 Shorts.
+- [Automate a Faceless Content Pipeline](https://tambaiai.github.io/guides/automate-faceless-content-pipeline.html): ffmpeg render and official YouTube/Meta API publishing.
 
 ## Tools
-- [AI Workflow Tools](https://tambaiai.github.io/tools/): ElevenLabs, Writesonic, Synthesia, FFmpeg, and GitHub Pages, with practical use cases.
+- [AI Workflow Tools](https://tambaiai.github.io/tools/): edge-tts, FFmpeg, GitHub Pages; ElevenLabs affiliate link labeled.
 
 ## Channels
 - [YouTube](https://www.youtube.com/@tambaiai)
 - [Instagram](https://www.instagram.com/tambaiai/)
-- [Facebook](https://www.facebook.com/1196341653552042)
-- [Discord](https://discord.gg/x5hDvaWuCm)
+- [Facebook](https://www.facebook.com/profile.php?id=61590721587997)
+- [Discord](https://discord.gg/9rvHyJwd)
 
 ## Policies
 - [Privacy Policy](https://tambaiai.github.io/privacy.html)

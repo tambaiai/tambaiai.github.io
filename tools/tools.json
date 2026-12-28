@@ -1,47 +1,38 @@
 [
   {
+    "id": "edge-tts",
+    "name": "edge-tts",
+    "url": "https://github.com/rany2/edge-tts",
+    "affiliate": false
+  },
+  {
     "id": "elevenlabs",
     "name": "ElevenLabs",
     "url": "https://try.elevenlabs.io/cq18fp26d1en",
-    "affiliate": true,
-    "use": "AI text-to-speech and voice generation for narration.",
-    "good_for": "Natural-sounding voiceovers when you want more voice choices and control than free offline TTS.",
-    "note": "Paid plans apply beyond any free allowance; check current pricing and usage rights on the vendor site."
+    "affiliate": true
   },
   {
     "id": "writesonic",
     "name": "Writesonic",
     "url": "https://writesonic.com/",
-    "affiliate": false,
-    "use": "AI writing assistant for drafts, outlines, and rewrites.",
-    "good_for": "Turning one idea into a short script, caption, and post outline, then editing them into your own voice.",
-    "note": "Always fact-check AI-written drafts before publishing."
+    "affiliate": false
   },
   {
     "id": "synthesia",
     "name": "Synthesia",
     "url": "https://www.synthesia.io/",
-    "affiliate": false,
-    "use": "AI avatar video generation.",
-    "good_for": "Presenter-style explainer videos without filming yourself.",
-    "note": "Geared to business video; compare plan limits before committing."
+    "affiliate": false
   },
   {
     "id": "ffmpeg",
     "name": "FFmpeg",
     "url": "https://ffmpeg.org/",
-    "affiliate": false,
-    "use": "Free, open-source command-line audio and video processing.",
-    "good_for": "Resizing to 9:16, burning captions, normalizing loudness, and encoding MP4 files for upload.",
-    "note": "Free and open source; runs locally."
+    "affiliate": false
   },
   {
     "id": "github-pages",
     "name": "GitHub Pages",
     "url": "https://pages.github.com/",
-    "affiliate": false,
-    "use": "Free static site hosting from a GitHub repository.",
-    "good_for": "Hosting guides, a tools page, and public media files over HTTPS at no cost.",
-    "note": "Free for public repositories within GitHub's published usage limits."
+    "affiliate": false
   }
 ]
