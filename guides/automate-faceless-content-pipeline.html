@@ -140,11 +140,11 @@
 <details><summary>What video settings work for Shorts and Reels?</summary><p>Vertical 1080×1920 MP4, H.264 + AAC, within each platform's current short-form length limit.</p></details>
 
 <section class="card" aria-labelledby="shorts-prompt-pack" style="margin:28px 0">
-<p class="eyebrow">TambAI's own paid product</p>
+<p class="eyebrow">Paid download</p>
 <h2 id="shorts-prompt-pack" style="margin-top:0">TambAI Shorts Prompt Pack</h2>
-<p>This download contains 10 filled prompt templates and the free FFmpeg pipeline for faceless Shorts. It comes as PDF and Markdown files.</p>
-<p>Pay what you want, starting at $5 USD. The suggested price is $7.</p>
-<p style="margin-bottom:0"><a class="btn alt" href="https://tambaihangout.gumroad.com/l/jzxtde?src=guide-faceless" data-gumroad="guide-faceless" rel="noopener">See the pack on Gumroad</a></p>
+<p>Ten filled prompts for faceless Shorts and related tasks, with a TambAI example in each. PDF and Markdown. The ffmpeg commands are included.</p>
+<p>Pay $5 or more. Suggested price: $7.</p>
+<p style="margin-bottom:0"><a class="btn alt" href="https://tambaihangout.gumroad.com/l/jzxtde?src=guide-faceless&amp;utm_source=tambaiai&amp;utm_medium=site&amp;utm_campaign=shorts-pack&amp;utm_content=guide-faceless" data-gumroad="guide-faceless" rel="noopener">Get the pack — from $5</a></p>
 </section>
 
 <p><a class="btn" href="ai-voiceover-workflow-for-shorts.html">Related: voiceover workflow</a><a class="btn alt" href="https://www.youtube.com/@tambaiai" rel="noopener">Watch on YouTube</a></p>
@@ -158,7 +158,8 @@
 /* TambAI internal source forwarding: zero cookies, no storage, no network requests. */
 (function () {
   try {
-    var src = (new URLSearchParams(window.location.search).get("src") || "")
+    var internalQuery = new URLSearchParams(window.location.search);
+    var src = (internalQuery.get("src") || internalQuery.get("utm_source") || "")
       .toLowerCase()
       .replace(/[^a-z0-9-]/g, "")
       .replace(/^-+/, "")
@@ -201,6 +202,7 @@
     for (var i = 0; i < links.length; i++) {
       var u = new URL(links[i].getAttribute("href"), window.location.href);
       u.searchParams.set("src", links[i].getAttribute("data-gumroad") + "-" + src);
+      u.searchParams.set("utm_content", links[i].getAttribute("data-gumroad") + "-" + src);
       links[i].setAttribute("href", u.toString());
     }
   } catch (e) {}
