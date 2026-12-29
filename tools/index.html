@@ -75,6 +75,14 @@
 <tr><th>Tool</th><th>Use in this workflow</th><th>Free option first?</th></tr>
 <tr data-tool="edge-tts"><td><a href="https://github.com/rany2/edge-tts" rel="noopener" target="_blank">edge-tts</a></td><td>Free neural TTS for Short narration (TambAI default)</td><td>Yes — review Microsoft terms</td></tr><tr data-tool="elevenlabs"><td><a href="https://try.elevenlabs.io/cq18fp26d1en" rel="noopener sponsored" target="_blank">ElevenLabs</a> <span class="muted">(affiliate link)</span></td><td>Optional narration when edge-tts is not enough</td><td>Use edge-tts or Piper first</td></tr><tr data-tool="writesonic"><td><a href="https://writesonic.com/" rel="noopener" target="_blank">Writesonic</a></td><td>Draft captions from a Short script</td><td>Check free tier; fact-check output</td></tr><tr data-tool="synthesia"><td><a href="https://www.synthesia.io/" rel="noopener" target="_blank">Synthesia</a></td><td>Presenter-style video (not TambAI's faceless path)</td><td>Compare trial limits</td></tr><tr data-tool="ffmpeg"><td><a href="https://ffmpeg.org/" rel="noopener" target="_blank">FFmpeg</a></td><td>loudnorm, encode 1080×1920, burn captions</td><td>Yes — open source</td></tr><tr data-tool="github-pages"><td><a href="https://pages.github.com/" rel="noopener" target="_blank">GitHub Pages</a></td><td>Host guides + public MP4 for Instagram</td><td>Yes — public repos</td></tr>
 </table>
+<section class="card" aria-labelledby="shorts-prompt-pack" style="margin:28px 0">
+<p class="eyebrow">TambAI's own paid product</p>
+<h2 id="shorts-prompt-pack" style="margin-top:0">TambAI Shorts Prompt Pack</h2>
+<p>This download contains 10 filled prompt templates and the free FFmpeg pipeline for faceless Shorts. It comes as PDF and Markdown files.</p>
+<p>Pay what you want, starting at $5 USD. The suggested price is $7.</p>
+<p style="margin-bottom:0"><a class="btn alt" href="https://tambaihangout.gumroad.com/l/jzxtde?src=tools" data-gumroad="tools" rel="noopener">See the pack on Gumroad</a></p>
+</section>
+
 <h2>Related guides</h2>
 <ul>
 <li><a href="../guides/ai-voiceover-workflow-for-shorts.html">AI voiceover workflow for Shorts</a></li>
@@ -103,6 +111,26 @@
       links[i].setAttribute("href", u.toString());
     }
     document.documentElement.setAttribute("data-src", src);
+  } catch (e) {}
+})();
+</script>
+<script>
+/* TambAI Gumroad source forwarding: zero cookies, no storage, no network requests. */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var src = (q.get("src") || q.get("utm_source") || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/^-+/, "")
+      .slice(0, 40);
+    if (!src) return;
+    var links = document.querySelectorAll("a[data-gumroad]");
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].getAttribute("href"), window.location.href);
+      u.searchParams.set("src", links[i].getAttribute("data-gumroad") + "-" + src);
+      links[i].setAttribute("href", u.toString());
+    }
   } catch (e) {}
 })();
 </script>
