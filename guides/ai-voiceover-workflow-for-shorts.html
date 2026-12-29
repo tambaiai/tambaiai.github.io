@@ -125,8 +125,9 @@
 <tr><td>eSpeak NG</td><td>Offline, open source</td><td>Free</td><td>Draft timing</td></tr>
 <tr><td>Piper</td><td>Offline neural TTS</td><td>Free</td><td>Local generation</td></tr>
 <tr><td>edge-tts</td><td>Python + online voices</td><td>Free to use</td><td>Natural English narration</td></tr>
-<tr><td><a href="../tools/?src=guide-voiceover" data-tool="elevenlabs">ElevenLabs</a> <span class="muted">(affiliate link)</span></td><td>Online AI voice</td><td>Free allowance + paid</td><td>More voice choices</td></tr>
+<tr><td><a href="https://try.elevenlabs.io/cq18fp26d1en?sub_id=guide-voiceover" data-tool="elevenlabs" data-affiliate-guide="guide-voiceover" rel="sponsored noopener">ElevenLabs</a> <span class="muted">(affiliate link)</span></td><td>Online AI voice</td><td>Free allowance + paid</td><td>More voice choices</td></tr>
 </table>
+<p class="note">The ElevenLabs link above is an affiliate link. TambAI may earn a commission at no extra cost to you.</p>
 
 <h2>Before you publish</h2>
 <ul>
@@ -203,6 +204,22 @@
       var u = new URL(links[i].getAttribute("href"), window.location.href);
       u.searchParams.set("src", links[i].getAttribute("data-gumroad") + "-" + src);
       u.searchParams.set("utm_content", links[i].getAttribute("data-gumroad") + "-" + src);
+      links[i].setAttribute("href", u.toString());
+    }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* TambAI guide affiliate attribution: zero cookies, no storage, no network requests. */
+(function () {
+  try {
+    var q = new URLSearchParams(window.location.search);
+    var src = (q.get("src") || q.get("utm_source") || "").toLowerCase();
+    if (!/^[a-z0-9][a-z0-9_-]{0,39}$/.test(src)) return;
+    var links = document.querySelectorAll('a[data-affiliate-guide]');
+    for (var i = 0; i < links.length; i++) {
+      var u = new URL(links[i].getAttribute("href"), window.location.href);
+      u.searchParams.set("sub_id", src);
       links[i].setAttribute("href", u.toString());
     }
   } catch (e) {}
