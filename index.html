@@ -73,5 +73,37 @@
 <p>TambAI - AI Hangout publishes faceless Shorts and matching HTML guides in English. Contact: tambaihangout@gmail.com</p>
 </div></footer>
 
+<script>
+/* TambAI internal source forwarding: zero cookies, no storage, no network requests. */
+(function () {
+  try {
+    var src = (new URLSearchParams(window.location.search).get("src") || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-]/g, "")
+      .replace(/^-+/, "")
+      .slice(0, 40);
+    // Without a usable incoming tag, keep each link's existing default href.
+    if (!src) return;
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href");
+      var u = new URL(href, window.location.href);
+      if (u.origin !== window.location.origin) continue;
+      var p = u.pathname;
+      var isTools = p === "/tools/" || p === "/tools/index.html";
+      var isGuide = p.indexOf("/guides/") === 0 && p.slice(-5) === ".html";
+      if (!isTools && !isGuide) continue;
+      var hashIndex = href.indexOf("#");
+      var hash = hashIndex < 0 ? "" : href.slice(hashIndex);
+      var rest = hashIndex < 0 ? href : href.slice(0, hashIndex);
+      var queryIndex = rest.indexOf("?");
+      var path = queryIndex < 0 ? rest : rest.slice(0, queryIndex);
+      var params = new URLSearchParams(queryIndex < 0 ? "" : rest.slice(queryIndex + 1));
+      params.set("src", src);
+      links[i].setAttribute("href", path + "?" + params.toString() + hash);
+    }
+  } catch (e) {}
+})();
+</script>
 </body>
 </html>
